@@ -72,7 +72,7 @@ dialog img{width:min(1400px,100%);height:auto;background:#fff;border-radius:6px}
 
 <canvas id="c"></canvas>
 <div class="top">
-  <a class="home" href="./"><img src="img/brand/emblem.png" alt="">전시관으로</a>
+  <a class="home" href="./"><img src="img/brand/emblem.png" alt="">메인 화면</a>
   <span class="sp"></span>
   <select class="ctl" id="jump" aria-label="부스로 이동"><option value="">부스로 이동…</option></select>
   <button class="ctl" id="tour" aria-pressed="false">자동 관람</button>
@@ -227,7 +227,7 @@ async function build(){
 }
 
 /* ---------- 이동 ---------- */
-const P={x:0,y:EYE,z:HZ-3.2,yaw:0,pitch:-0.04};let lock=false;
+const P={x:0,y:EYE,z:HZ-3.2,yaw:0,pitch:0};let lock=false;
 const keys={};let joy={x:0,y:0};
 addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;keys[e.code]=true;if(/Arrow|Key[WASD]/.test(e.code)){stopAuto();e.preventDefault()}});
 addEventListener('keyup',e=>keys[e.code]=false);
@@ -241,7 +241,7 @@ canvas.addEventListener('pointerdown',e=>{drag={id:e.pointerId,x:e.clientX,y:e.c
 canvas.addEventListener('pointermove',e=>{
   if(drag&&drag.id===e.pointerId){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;
     if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>6){drag.moved=true;stopAuto()}
-    if(drag.moved){lock=false;const k=e.pointerType==='touch'?0.006:0.004;P.yaw+=dx*k;P.pitch=Math.max(-0.7,Math.min(0.6,P.pitch+dy*k))}}
+    if(drag.moved){lock=false;const k=e.pointerType==='touch'?0.006:0.004;P.yaw+=dx*k;P.pitch=Math.max(-0.45,Math.min(0.45,P.pitch+dy*k))}}
   else if(e.pointerType==='mouse'){canvas.classList.toggle('hot',pick(e.clientX,e.clientY)!=null)}});
 canvas.addEventListener('pointerup',e=>{canvas.classList.remove('drag');if(drag&&!drag.moved){const k=pick(e.clientX,e.clientY);if(k!=null){stopAuto();focus(k)}}drag=null});
 canvas.addEventListener('wheel',e=>{stopAuto();lock=false;const f=-e.deltaY*0.004;tryMove(-Math.sin(P.yaw)*f,-Math.cos(P.yaw)*f)},{passive:true});
@@ -313,8 +313,10 @@ function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
     P.x=a.x+(b.x-a.x)*e;P.y=a.y+(b.y-a.y)*e;P.z=a.z+(b.z-a.z)*e;P.yaw=a.yaw+ang(b.yaw-a.yaw)*e;P.pitch=a.pitch+(b.pitch-a.pitch)*e;if(t>=1)glide=null}
   if(!glide&&!lock)P.y+=(EYE-P.y)*Math.min(1,dt*4);
   const want=(cur!=null&&lock)?shift:0;vo+=(want-vo)*Math.min(1,dt*5);
-  if(Math.abs(vo)>0.5)camera.setViewOffset(innerWidth,innerHeight,0,vo,innerWidth,innerHeight);else camera.clearViewOffset();
-  camera.position.set(P.x,P.y,P.z);camera.rotation.set(0,0,0);camera.rotateY(P.yaw);camera.rotateX(P.pitch);
+  // 서 있는 사람 시선: 카메라를 위아래로 기울이지 않고(세로선이 항상 수직) 화면만 위아래로 옮긴다
+  const fpx=innerHeight/2/Math.tan(camera.fov*Math.PI/360),oy=vo-Math.tan(P.pitch)*fpx;
+  if(Math.abs(oy)>0.5)camera.setViewOffset(innerWidth,innerHeight,0,oy,innerWidth,innerHeight);else camera.clearViewOffset();
+  camera.position.set(P.x,P.y,P.z);camera.rotation.set(0,P.yaw,0);
   renderer.render(scene,camera);drawMap();requestAnimationFrame(loop)}
 
 build().then(()=>{requestAnimationFrame(loop);
