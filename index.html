@@ -479,7 +479,7 @@ addEventListener('hashchange',route);
 
 
 /* 방명록 주소: 구글 설문지·패들렛 등 https 주소를 넣으면 버튼이 켜집니다 */
-const GUESTBOOK_URL='';
+const GUESTBOOK_URL='https://docs.google.com/forms/d/1LGocgPk9SMl-lPbP3vVUP0-seYvAbrEA07JovsXMRCo/viewform';
 if(/^https:\/\//.test(GUESTBOOK_URL)){const a=$('gbLink');a.href=GUESTBOOK_URL;a.target='_blank';a.rel='noopener';a.removeAttribute('aria-disabled');a.textContent='방명록에 응원 남기기 →'}
 render();stamps();route();
 }
