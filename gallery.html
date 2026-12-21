@@ -268,7 +268,7 @@ $('dx').onclick=()=>$('dlg').close();
 $('jump').innerHTML+=CLUBS.map(c=>`<option value="${c.n}">${pad(c.n)}. ${c.name}</option>`).join('');
 $('jump').onchange=e=>{const n=+e.target.value;if(!n)return;stopAuto();focus(slots.findIndex(s=>s.c.n===n));e.target.value='';canvas.focus()};
 function stopAuto(){if(!auto)return;clearTimeout(auto);auto=null;$('tour').classList.remove('on');$('tour').textContent='자동 관람';$('tour').setAttribute('aria-pressed','false')}
-function step(){focus(cur==null?0:(cur+1)%slots.length);auto=setTimeout(step,6500)}
+function step(){focus(cur==null?0:(cur+1)%slots.length);auto=setTimeout(step,4500)}
 $('tour').onclick=()=>{if(auto){stopAuto();return}$('tour').classList.add('on');$('tour').textContent='자동 관람 멈추기';$('tour').setAttribute('aria-pressed','true');auto=setTimeout(()=>{},0);step()};
 let helpT;function hideHelp(){$('help').style.opacity=0}
 if(matchMedia('(pointer:coarse)').matches)$('help').textContent='조이스틱으로 걷고, 작품을 눌러 보세요';
