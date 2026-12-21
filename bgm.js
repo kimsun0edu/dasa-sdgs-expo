@@ -1,9 +1,9 @@
-/* 다사고 SDGs 학술제 배경음악 — 학술제 주제곡(다사고 SDGs 갤러리워크) + 피아노 4곡을 차례대로 반복 재생
+/* 다사고 SDGs 학술제 배경음악 — 첨부 음원 6곡(피아노 4곡 + 주제곡 2곡)을 차례대로 반복 재생
    사용: <button data-bgm>…</button> 를 두고 이 파일을 불러오면 켜기/끄기 버튼이 됩니다.
    페이지를 옮겨도 듣던 곡과 위치를 기억했다가 이어서 재생합니다. */
 (() => {
-  const KEY = 'dasa-bgm', POS = 'dasa-bgm-pos';
-  const TRACKS = [1, 2, 3, 4, 5].map(n => 'audio/bgm' + n + '.mp3?v=20261221c');
+  const KEY = 'dasa-bgm', POS = 'dasa-bgm-pos-v6';
+  const TRACKS = [1, 2, 3, 4, 5, 6].map(n => 'audio/bgm' + n + '.mp3?v=20261221d');
   const VOL = 0.45;
   const a = new Audio(); a.preload = 'none'; a.volume = VOL;
   let idx = 0, on = false, fade = null, seekTo = 0;
