@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>3D 체험관 | 다사고 SDGs 동아리 학술제</title>
 <meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="only light">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -27,9 +28,11 @@ select.ctl{padding-right:10px;max-width:220px}
 .help{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(43,38,34,.82);color:#fff;border-radius:99px;padding:8px 18px;font-size:14px;z-index:3;white-space:nowrap;transition:opacity .6s}
 .info{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);width:min(560px,calc(100vw - 24px));background:#fff;border-radius:20px;box-shadow:0 14px 40px rgba(60,40,10,.3);padding:16px 18px;z-index:6;transition:transform .35s}
 .info.show{transform:translate(-50%,0)}
-body.focus #map{opacity:0;pointer-events:none}#map{transition:opacity .3s}
+body.focus #map,body.focus #joy{opacity:0;pointer-events:none}#joy{transition:opacity .3s}#map{transition:opacity .3s}
 .info small{display:block;font-family:Jua;font-size:15px;color:var(--c,#22A884)}
 .info strong{display:block;font-family:"Black Han Sans";font-weight:400;font-size:22px;line-height:1.2;margin:2px 0 10px}
+@media(max-width:600px){.info{padding:12px 14px;bottom:10px;border-radius:16px}.info small{font-size:13px;padding-right:40px}.info strong{font-size:18px;margin:2px 0 8px}.info .row{gap:6px}.info .row a,.info .row button{min-height:40px;padding:0 12px;font-size:14px;border-width:1.5px}.info .x{width:34px;height:34px;right:8px;top:8px}}
+@media(max-height:500px){.info{padding:8px 12px;bottom:6px;border-radius:14px;width:min(620px,calc(100vw - 24px))}.info small{font-size:12px;padding-right:36px}.info strong{font-size:15px;margin:1px 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.info .row{gap:6px;flex-wrap:nowrap}.info .row a,.info .row button{min-height:32px;padding:0 10px;font-size:13px;border-width:1.5px;white-space:nowrap}.info .x{width:30px;height:30px;right:6px;top:6px}}
 .info .row{display:flex;gap:8px;flex-wrap:wrap}
 .info .row a,.info .row button{min-height:44px;border-radius:99px;border:2px solid #2B2622;background:#fff;padding:0 14px;font-family:Jua;font-size:15px;display:inline-flex;align-items:center;text-decoration:none;color:#2B2622}
 .info .row .go{background:#22A884;border-color:#22A884;color:#fff}
@@ -83,8 +86,8 @@ dialog img{width:min(1400px,100%);height:auto;background:#fff;border-radius:6px}
   <small id="iclub"></small><strong id="ititle"></strong>
   <div class="row">
     <button class="go" id="ibig">크게 보기</button>
-    <button id="iprev">← 이전 작품</button>
-    <button id="inext">다음 작품 →</button>
+    <button id="iprev">← 이전</button>
+    <button id="inext">다음 →</button>
     <a id="ibooth" href="./">부스 페이지</a>
   </div>
 </div>
@@ -224,7 +227,7 @@ async function build(){
 }
 
 /* ---------- 이동 ---------- */
-const P={x:0,z:HZ-3.2,yaw:0,pitch:-0.04};
+const P={x:0,y:EYE,z:HZ-3.2,yaw:0,pitch:-0.04};let lock=false;
 const keys={};let joy={x:0,y:0};
 addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;keys[e.code]=true;if(/Arrow|Key[WASD]/.test(e.code)){stopAuto();e.preventDefault()}});
 addEventListener('keyup',e=>keys[e.code]=false);
@@ -238,10 +241,10 @@ canvas.addEventListener('pointerdown',e=>{drag={id:e.pointerId,x:e.clientX,y:e.c
 canvas.addEventListener('pointermove',e=>{
   if(drag&&drag.id===e.pointerId){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;
     if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>6){drag.moved=true;stopAuto()}
-    if(drag.moved){const k=e.pointerType==='touch'?0.006:0.004;P.yaw+=dx*k;P.pitch=Math.max(-0.7,Math.min(0.6,P.pitch+dy*k))}}
+    if(drag.moved){lock=false;const k=e.pointerType==='touch'?0.006:0.004;P.yaw+=dx*k;P.pitch=Math.max(-0.7,Math.min(0.6,P.pitch+dy*k))}}
   else if(e.pointerType==='mouse'){canvas.classList.toggle('hot',pick(e.clientX,e.clientY)!=null)}});
 canvas.addEventListener('pointerup',e=>{canvas.classList.remove('drag');if(drag&&!drag.moved){const k=pick(e.clientX,e.clientY);if(k!=null){stopAuto();focus(k)}}drag=null});
-canvas.addEventListener('wheel',e=>{stopAuto();const f=-e.deltaY*0.004;tryMove(-Math.sin(P.yaw)*f,-Math.cos(P.yaw)*f)},{passive:true});
+canvas.addEventListener('wheel',e=>{stopAuto();lock=false;const f=-e.deltaY*0.004;tryMove(-Math.sin(P.yaw)*f,-Math.cos(P.yaw)*f)},{passive:true});
 const ray=new THREE.Raycaster(),v2=new THREE.Vector2();
 function pick(x,y){v2.set(x/innerWidth*2-1,-(y/innerHeight)*2+1);ray.setFromCamera(v2,camera);const h=ray.intersectObjects(frames,false)[0];return h&&h.distance<16?h.object.userData.k:null}
 // 조이스틱
@@ -256,12 +259,22 @@ function tryMove(dx,dz){[P.x,P.z]=collide(P.x+dx,P.z+dz)}
 /* ---------- 다가가기 / 자동 관람 ---------- */
 let glide=null,cur=null,auto=null;
 const ang=a=>Math.atan2(Math.sin(a),Math.cos(a));
-function standFor(k){const sl=slots[k],S=SEG[sl.seg],p=pos(sl.seg,sl.at,Math.max(2.9,sl.h*1.2+1.0));return {x:p.x,z:p.z,yaw:yawOf(sl.seg),pitch:0.1}}
+// 화면에서 위쪽 버튼과 아래 정보 창을 뺀 '빈 공간'
+function freeBox(){const tb=Math.max(0,...[...document.querySelectorAll('.top>*')].map(e=>e.getBoundingClientRect().bottom));
+  const top=tb+10,bot=innerHeight-$('info').offsetHeight-(innerWidth<=600?10:16)-10;return {top,bot,fh:Math.max(120,bot-top),fw:innerWidth-24}}
+let shift=0;
+// 작품 전체(액자+명패)가 빈 공간 안에 들어오는 거리에 서기
+function standFor(k){const sl=slots[k],fb=freeBox(),tn=Math.tan(camera.fov*Math.PI/360),Hp=innerHeight;
+  const eh=sl.h+0.9,ew=Math.max(sl.w,1.1)+0.3;
+  const D=Math.min(12,Math.max(2.2,eh*Hp/(2*tn*fb.fh),ew*Hp/(2*tn*fb.fw)));
+  shift=Hp/2-(fb.top+fb.bot)/2;
+  const p=pos(sl.seg,sl.at,D);return {x:p.x,y:CY-0.2,z:p.z,yaw:yawOf(sl.seg),pitch:0}}
 function goTo(t,ms=1300){glide={from:{...P},to:t,t0:performance.now(),ms}}
-function focus(k){cur=k;const sl=slots[k],c=sl.c;goTo(standFor(k));
+function focus(k,ms=1300){cur=k;lock=true;const sl=slots[k],c=sl.c;
   $('info').style.setProperty('--c',CATS[c.cat].c);$('iclub').textContent=`부스 ${pad(c.n)} · ${c.name} (${CATS[c.cat].n})  ·  ${sl.i+1}/${c.works.length}`;$('ititle').textContent=c.works[sl.i].t;
-  $('ibooth').href=`./#club-${pad(c.n)}`;$('info').classList.add('show');document.body.classList.add('focus');hideHelp()}
-$('ix').onclick=()=>{$('info').classList.remove('show');document.body.classList.remove('focus');cur=null;stopAuto()};
+  $('ibooth').href=`./#club-${pad(c.n)}`;$('info').classList.add('show');document.body.classList.add('focus');hideHelp();
+  goTo(standFor(k),ms)}
+$('ix').onclick=()=>{$('info').classList.remove('show');document.body.classList.remove('focus');cur=null;lock=false;stopAuto()};
 $('inext').onclick=()=>{stopAuto();focus((cur+1)%slots.length)};
 $('iprev').onclick=()=>{stopAuto();focus((cur-1+slots.length)%slots.length)};
 $('ibig').onclick=()=>{const sl=slots[cur];$('dt').textContent=sl.c.works[sl.i].t;$('dimg').src=`img/full/c${pad(sl.c.n)}_${sl.i+1}.jpg`;$('dimg').alt=sl.c.works[sl.i].t;$('dbooth').href=`./#club-${pad(sl.c.n)}`;stopAuto();$('dlg').showModal()};
@@ -269,7 +282,7 @@ $('dx').onclick=()=>$('dlg').close();
 $('jump').innerHTML+=CLUBS.map(c=>`<option value="${c.n}">${pad(c.n)}. ${c.name}</option>`).join('');
 $('jump').onchange=e=>{const n=+e.target.value;if(!n)return;stopAuto();focus(slots.findIndex(s=>s.c.n===n));e.target.value='';canvas.focus()};
 function stopAuto(){if(!auto)return;clearTimeout(auto);auto=null;$('tour').classList.remove('on');$('tour').textContent='자동 관람';$('tour').setAttribute('aria-pressed','false')}
-function step(){focus(cur==null?0:(cur+1)%slots.length);auto=setTimeout(step,4500)}
+function step(){focus(cur==null?0:(cur+1)%slots.length,1000);auto=setTimeout(step,4000)}
 $('tour').onclick=()=>{if(auto){stopAuto();return}$('tour').classList.add('on');$('tour').textContent='자동 관람 멈추기';$('tour').setAttribute('aria-pressed','true');auto=setTimeout(()=>{},0);step()};
 let helpT;function hideHelp(){$('help').style.opacity=0}
 if(matchMedia('(pointer:coarse)').matches)$('help').textContent='조이스틱으로 걷고, 작품을 눌러 보세요';
@@ -286,19 +299,22 @@ mc.addEventListener('click',e=>{const r=mc.getBoundingClientRect(),x=(e.clientX-
   let best=-1,bd=9;slots.forEach((sl,k)=>{const p=pos(sl.seg,sl.at,0.3),d=Math.hypot(p.x-x,p.z-z);if(d<bd){bd=d;best=k}});if(best>=0){stopAuto();focus(best)}});
 
 /* ---------- 루프 ---------- */
-function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<h?82:70;camera.updateProjectionMatrix()}
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<h?82:70;camera.updateProjectionMatrix();if(cur!=null&&lock&&typeof slots!=='undefined')goTo(standFor(cur),300)}
 addEventListener('resize',resize);resize();
 const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
-let last=performance.now();
+let last=performance.now(),vo=0;
 function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
   let f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-joy.y,r=(keys.KeyD?1:0)-(keys.KeyA?1:0)+joy.x;
   const turn=(keys.ArrowLeft?1:0)-(keys.ArrowRight?1:0);
-  if(turn){P.yaw+=turn*1.8*dt;glide=null}
-  if(f||r){glide=null;const sp=4.2*dt,m=Math.hypot(f,r)>1?Math.hypot(f,r):1;f/=m;r/=m;
+  if(turn){P.yaw+=turn*1.8*dt;glide=null;lock=false}
+  if(f||r){glide=null;lock=false;const sp=4.2*dt,m=Math.hypot(f,r)>1?Math.hypot(f,r):1;f/=m;r/=m;
     tryMove((-Math.sin(P.yaw)*f+Math.cos(P.yaw)*r)*sp,(-Math.cos(P.yaw)*f-Math.sin(P.yaw)*r)*sp)}
   if(glide){const t=Math.min(1,(now-glide.t0)/glide.ms),e=ease(t),a=glide.from,b=glide.to;
-    P.x=a.x+(b.x-a.x)*e;P.z=a.z+(b.z-a.z)*e;P.yaw=a.yaw+ang(b.yaw-a.yaw)*e;P.pitch=a.pitch+(b.pitch-a.pitch)*e;if(t>=1)glide=null}
-  camera.position.set(P.x,EYE,P.z);camera.rotation.set(0,0,0);camera.rotateY(P.yaw);camera.rotateX(P.pitch);
+    P.x=a.x+(b.x-a.x)*e;P.y=a.y+(b.y-a.y)*e;P.z=a.z+(b.z-a.z)*e;P.yaw=a.yaw+ang(b.yaw-a.yaw)*e;P.pitch=a.pitch+(b.pitch-a.pitch)*e;if(t>=1)glide=null}
+  if(!glide&&!lock)P.y+=(EYE-P.y)*Math.min(1,dt*4);
+  const want=(cur!=null&&lock)?shift:0;vo+=(want-vo)*Math.min(1,dt*5);
+  if(Math.abs(vo)>0.5)camera.setViewOffset(innerWidth,innerHeight,0,vo,innerWidth,innerHeight);else camera.clearViewOffset();
+  camera.position.set(P.x,P.y,P.z);camera.rotation.set(0,0,0);camera.rotateY(P.yaw);camera.rotateX(P.pitch);
   renderer.render(scene,camera);drawMap();requestAnimationFrame(loop)}
 
 build().then(()=>{requestAnimationFrame(loop);
@@ -307,7 +323,7 @@ build().then(()=>{requestAnimationFrame(loop);
 $('enter').onclick=()=>{$('load').style.opacity=0;setTimeout(()=>$('load').remove(),600);canvas.focus();
   const m=location.hash.match(/^#club-(\d+)$/);if(m){const k=slots.findIndex(s=>s.c.n===+m[1]);if(k>=0)focus(k)}};
 canvas.tabIndex=0;
-window.__dbg={slots,P,SEG,CLUBS};
+window.__dbg={slots,P,SEG,CLUBS,camera,frames,freeBox,focus};
 </script>
 </body>
 </html>
