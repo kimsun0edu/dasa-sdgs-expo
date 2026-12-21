@@ -3,7 +3,7 @@
    페이지를 옮겨도 듣던 곡과 위치를 기억했다가 이어서 재생합니다. */
 (() => {
   const KEY = 'dasa-bgm', POS = 'dasa-bgm-pos';
-  const TRACKS = ['audio/bgm1.mp3', 'audio/bgm2.mp3', 'audio/bgm3.mp3', 'audio/bgm4.mp3', 'audio/bgm5.mp3'];
+  const TRACKS = [1, 2, 3, 4, 5].map(n => 'audio/bgm' + n + '.mp3?v=20261221b');
   const VOL = 0.45;
   const a = new Audio(); a.preload = 'none'; a.volume = VOL;
   let idx = 0, on = false, fade = null, seekTo = 0;
