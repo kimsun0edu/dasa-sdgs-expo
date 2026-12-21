@@ -22,7 +22,11 @@ button{cursor:pointer}
 .home img{width:36px;height:36px;object-fit:contain}
 .sp{flex:1}
 .ctl{min-height:44px;border-radius:99px;border:0;background:rgba(255,255,255,.94);padding:0 16px;font-family:Jua;font-size:16px;box-shadow:0 4px 14px rgba(80,50,10,.15)}
-.ctl.on{background:#22A884;color:#fff}
+.ctl.on,.ctl.bgm-on{background:#22A884;color:#fff}#tspd{display:none;max-width:none}body.touring #tspd{display:block}
+.pz{position:fixed;left:50%;top:80px;transform:translateX(-50%);background:rgba(43,38,34,.85);color:#fff;border-radius:99px;padding:9px 18px;font-family:Jua;font-size:16px;z-index:5;opacity:0;pointer-events:none;transition:opacity .3s;white-space:nowrap}.pz.show{opacity:1}
+.info.paused .tprog{transform:scaleX(1)!important;transition:none!important;background:repeating-linear-gradient(90deg,#F39800 0 10px,transparent 10px 16px)}.info.paused::after{content:'⏸ 잠시 멈춤';position:absolute;right:62px;top:14px;font-family:Jua;font-size:13px;color:#F39800}
+.tprog{position:absolute;left:20px;top:7px;height:3px;width:calc(100% - 40px);border-radius:3px;background:#22A884;transform-origin:left;transform:scaleX(0)}
+@media(max-width:600px){.ctl[data-bgm] .t{display:none}.pz{font-size:14px}}
 select.ctl{padding-right:10px;max-width:220px}
 #map{position:fixed;right:12px;bottom:12px;width:150px;height:auto;aspect-ratio:22/60;max-height:40vh;background:rgba(255,248,238,.9);border-radius:12px;box-shadow:0 4px 14px rgba(80,50,10,.2);z-index:4}
 .help{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(43,38,34,.82);color:#fff;border-radius:99px;padding:8px 18px;font-size:14px;z-index:3;white-space:nowrap;transition:opacity .6s}
@@ -76,13 +80,16 @@ dialog img{width:min(1400px,100%);height:auto;background:#fff;border-radius:6px}
   <span class="sp"></span>
   <select class="ctl" id="jump" aria-label="부스로 이동"><option value="">부스로 이동…</option></select>
   <button class="ctl" id="tour" aria-pressed="false">자동 관람</button>
+  <select class="ctl" id="tspd" aria-label="자동 관람 속도"><option value="3">3초</option><option value="5">5초</option><option value="10">10초</option></select>
   <a class="ctl" id="gb" href="https://docs.google.com/forms/d/1LGocgPk9SMl-lPbP3vVUP0-seYvAbrEA07JovsXMRCo/viewform" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none;color:#2B2622">방명록</a>
+  <button class="ctl" data-bgm aria-pressed="false">♪ 음악 켜기</button>
 </div>
 <canvas id="map" width="220" height="600" aria-label="체험관 지도"></canvas>
+<div class="pz" id="pz" aria-live="polite"></div>
 <div class="help" id="help">걸어 다니며 작품을 클릭해 보세요</div>
 <div id="joy" aria-hidden="true"><i id="knob"></i></div>
 <div class="info" id="info" role="dialog" aria-live="polite">
-  <button class="x" id="ix" aria-label="닫기">✕</button>
+  <i class="tprog" id="tprog"></i><button class="x" id="ix" aria-label="닫기">✕</button>
   <small id="iclub"></small><strong id="ititle"></strong>
   <div class="row">
     <button class="go" id="ibig">크게 보기</button>
@@ -229,7 +236,7 @@ async function build(){
 /* ---------- 이동 ---------- */
 const P={x:0,y:EYE,z:HZ-3.2,yaw:0,pitch:0};let lock=false;
 const keys={};let joy={x:0,y:0};
-addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;keys[e.code]=true;if(/Arrow|Key[WASD]/.test(e.code)){stopAuto();e.preventDefault()}});
+addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(e.code==='Space'&&touring()&&!$('dlg').open){e.preventDefault();paused?resumeTour():pauseTour();return}keys[e.code]=true;if(/Arrow|Key[WASD]/.test(e.code)){stopAuto();e.preventDefault()}});
 addEventListener('keyup',e=>keys[e.code]=false);
 function collide(nx,nz){const R=0.4;nx=Math.max(-HX+R,Math.min(HX-R,nx));nz=Math.max(-HZ+R,Math.min(HZ-R,nz));
   for(const b of solids){if(nx>b.x0-R&&nx<b.x1+R&&nz>b.z0-R&&nz<b.z1+R){const dl=nx-(b.x0-R),dr=(b.x1+R)-nx,dt=nz-(b.z0-R),db=(b.z1+R)-nz,m=Math.min(dl,dr,dt,db);
@@ -240,10 +247,10 @@ let drag=null;
 canvas.addEventListener('pointerdown',e=>{drag={id:e.pointerId,x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,moved:false};canvas.setPointerCapture(e.pointerId);canvas.classList.add('drag')});
 canvas.addEventListener('pointermove',e=>{
   if(drag&&drag.id===e.pointerId){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;
-    if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>6){drag.moved=true;stopAuto()}
+    if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>6){drag.moved=true;if(!paused)stopAuto()}
     if(drag.moved){lock=false;const k=e.pointerType==='touch'?0.006:0.004;P.yaw+=dx*k;P.pitch=Math.max(-0.45,Math.min(0.45,P.pitch+dy*k))}}
   else if(e.pointerType==='mouse'){canvas.classList.toggle('hot',pick(e.clientX,e.clientY)!=null)}});
-canvas.addEventListener('pointerup',e=>{canvas.classList.remove('drag');if(drag&&!drag.moved){const k=pick(e.clientX,e.clientY);if(k!=null){stopAuto();focus(k)}}drag=null});
+canvas.addEventListener('pointerup',e=>{canvas.classList.remove('drag');if(drag&&!drag.moved){if(auto)pauseTour();else if(paused)resumeTour();else{const k=pick(e.clientX,e.clientY);if(k!=null)focus(k)}}drag=null});
 canvas.addEventListener('wheel',e=>{stopAuto();lock=false;const f=-e.deltaY*0.004;tryMove(-Math.sin(P.yaw)*f,-Math.cos(P.yaw)*f)},{passive:true});
 const ray=new THREE.Raycaster(),v2=new THREE.Vector2();
 function pick(x,y){v2.set(x/innerWidth*2-1,-(y/innerHeight)*2+1);ray.setFromCamera(v2,camera);const h=ray.intersectObjects(frames,false)[0];return h&&h.distance<16?h.object.userData.k:null}
@@ -281,9 +288,17 @@ $('ibig').onclick=()=>{const sl=slots[cur];$('dt').textContent=sl.c.works[sl.i].
 $('dx').onclick=()=>$('dlg').close();
 $('jump').innerHTML+=CLUBS.map(c=>`<option value="${c.n}">${pad(c.n)}. ${c.name}</option>`).join('');
 $('jump').onchange=e=>{const n=+e.target.value;if(!n)return;stopAuto();focus(slots.findIndex(s=>s.c.n===n));e.target.value='';canvas.focus()};
-function stopAuto(){if(!auto)return;clearTimeout(auto);auto=null;$('tour').classList.remove('on');$('tour').textContent='자동 관람';$('tour').setAttribute('aria-pressed','false')}
-function step(){focus(cur==null?0:(cur+1)%slots.length,1000);auto=setTimeout(step,4000)}
-$('tour').onclick=()=>{if(auto){stopAuto();return}$('tour').classList.add('on');$('tour').textContent='자동 관람 멈추기';$('tour').setAttribute('aria-pressed','true');auto=setTimeout(()=>{},0);step()};
+let tsec=5,paused=false,pzT=null;try{const v=+localStorage.getItem('dasa-tour-sec');if([3,5,10].includes(v))tsec=v}catch(e){}
+$('tspd').value=String(tsec);
+function touring(){return !!auto||paused}
+function prog(run){const b=$('tprog');b.style.transition='none';b.style.transform='scaleX(0)';if(!run)return;void b.offsetWidth;b.style.transition=`transform ${tsec}s linear`;b.style.transform='scaleX(1)'}
+function badge(txt,ms){const z=$('pz');clearTimeout(pzT);z.style.top=(freeBox().top+4)+'px';z.textContent=txt;z.classList.add('show');if(ms)pzT=setTimeout(()=>z.classList.remove('show'),ms)}
+function stopAuto(){if(!touring())return;clearTimeout(auto);auto=null;paused=false;$('info').classList.remove('paused');clearTimeout(pzT);$('pz').classList.remove('show');prog(false);document.body.classList.remove('touring');$('tour').classList.remove('on');$('tour').textContent='자동 관람';$('tour').setAttribute('aria-pressed','false')}
+function step(){focus(cur==null?0:(cur+1)%slots.length,1000);auto=setTimeout(step,tsec*1000);prog(true)}
+function pauseTour(){if(!auto)return;clearTimeout(auto);auto=null;paused=true;prog(false);$('info').classList.add('paused');badge('⏸ 잠시 멈춤 · 다시 누르면 이어서 봅니다',2500)}
+function resumeTour(){if(!paused)return;paused=false;$('info').classList.remove('paused');badge('▶ 이어서 관람',1200);if(cur!=null)focus(cur,700);auto=setTimeout(step,tsec*1000);prog(true)}
+$('tspd').onchange=e=>{tsec=+e.target.value;try{localStorage.setItem('dasa-tour-sec',tsec)}catch(_){}if(auto){clearTimeout(auto);auto=setTimeout(step,tsec*1000);prog(true)}badge(`${tsec}초마다 다음 작품`,1400);canvas.focus()};
+$('tour').onclick=()=>{if(touring()){stopAuto();return}document.body.classList.add('touring');$('tour').classList.add('on');$('tour').textContent='자동 관람 끄기';$('tour').setAttribute('aria-pressed','true');auto=setTimeout(()=>{},0);step();badge('화면을 한 번 누르면 잠시 멈춥니다',2600)};
 let helpT;function hideHelp(){$('help').style.opacity=0}
 if(matchMedia('(pointer:coarse)').matches)$('help').textContent='조이스틱으로 걷고, 작품을 눌러 보세요';
 helpT=setTimeout(hideHelp,9000);
@@ -327,5 +342,6 @@ $('enter').onclick=()=>{$('load').style.opacity=0;setTimeout(()=>$('load').remov
 canvas.tabIndex=0;
 window.__dbg={slots,P,SEG,CLUBS,camera,frames,freeBox,focus};
 </script>
+<script src="bgm.js"></script>
 </body>
 </html>

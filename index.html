@@ -199,6 +199,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);background:#2B2622;color:#fff;padding:12px 22px;border-radius:99px;font-family:Jua,sans-serif;font-size:17px;opacity:0;transition:.3s;z-index:100;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.bgm{position:fixed;left:14px;bottom:14px;z-index:60;min-height:42px;padding:0 16px;border-radius:99px;border:2px solid #2B2622;background:#fff;color:#2B2622;font-family:Jua,sans-serif;font-size:15px;box-shadow:0 4px 14px rgba(80,50,10,.18);cursor:pointer}.bgm.bgm-on{background:#22A884;border-color:#22A884;color:#fff}@media print{.bgm{display:none}}
 </style>
 </head>
 <body>
@@ -206,7 +207,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
   <div class="wrap">
     <a class="brand" href="#top"><img src="img/brand/emblem.png" alt="다사고등학교 엠블럼"><span>다사고 SDGs 학술제</span></a>
     <nav aria-label="바로가기">
-      <a href="gallery.html">3D 체험관</a><a href="#hall">전시관</a><a href="#guestbook">방명록</a><a href="#pamphlet">팜플렛</a><a href="#schedule">시정표</a><a href="#stamp">스탬프</a>
+      <a href="gallery.html">걸으며 관람</a><a href="#hall">전시관</a><a href="#guestbook">방명록</a><a href="#pamphlet">팜플렛</a><a href="#schedule">시정표</a><a href="#stamp">스탬프</a>
     </nav>
   </div>
 </header>
@@ -225,7 +226,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
       <p>1년 동안 동아리마다 지속가능발전목표(SDGs)를 붙잡고 묻고, 실험하고, 만들어 온 결과를 한자리에 모았습니다. 부스를 골라 들어가 인포그래픽을 크게 넘겨 보고, 마음에 드는 동아리에 응원을 남겨 주세요.</p>
       <div class="cta">
         <a class="btn main" href="#hall">전시관 입장하기 →</a>
-        <a class="btn sub" href="gallery.html">3D 체험관 걷기</a>
+        <a class="btn sub" href="gallery.html">걸으며 관람하기</a>
         <a class="btn sub" href="#pamphlet">팜플렛 보기</a>
       </div>
     </div>
@@ -484,5 +485,7 @@ if(/^https:\/\//.test(GUESTBOOK_URL)){const a=$('gbLink');a.href=GUESTBOOK_URL;a
 render();stamps();route();
 }
 </script>
+<button class="bgm" data-bgm aria-pressed="false">♪ 음악 켜기</button>
+<script src="bgm.js"></script>
 </body>
 </html>
