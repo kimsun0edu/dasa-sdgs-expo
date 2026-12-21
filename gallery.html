@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>3D 체험관 | 다사고 SDGs 동아리 학술제</title>
+<title>갤러리 워크 | 다사고 SDGs 동아리 학술제</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="only light">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,7 +48,7 @@ body.focus #map,body.focus #joy{opacity:0;pointer-events:none}#joy{transition:op
 .load{position:fixed;inset:0;display:grid;place-items:center;background:#FFF8EE;z-index:20;transition:opacity .6s}
 .load .box{text-align:center;width:min(420px,86vw)}
 .load h1{font-family:"Black Han Sans";font-weight:400;font-size:clamp(30px,6vw,46px);line-height:1.1;margin:0 0 6px}
-.load h1 b{color:#22A884;font-weight:400;display:block}
+.load h1 b{color:#22A884;font-weight:400;display:block;font-size:clamp(38px,8vw,58px);margin-top:4px}.load h1 .h1a{display:block;white-space:nowrap;font-size:clamp(21px,5.6vw,32px)}
 .load p{color:#6E655B;margin:6px 0 18px}
 .bar{height:12px;border-radius:99px;background:#EADFCF;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#F39800;transition:width .2s}
 .enter{margin-top:20px;min-height:52px;padding:0 30px;border:0;border-radius:99px;background:#22A884;color:#fff;font-family:Jua;font-size:20px;box-shadow:0 6px 0 #168566}
@@ -66,11 +66,11 @@ dialog img{width:min(1400px,100%);height:auto;background:#fff;border-radius:6px}
 </head>
 <body>
 <div class="load" id="load"><div class="box">
-  <h1>다사고등학교<b>SDGs 3D 체험관</b></h1>
+  <h1><span class="h1a">다사고등학교 SDGs 학술제</span><b>갤러리 워크</b></h1>
   <p>미술관을 걷듯 23개 동아리 부스를 돌아보세요.</p>
   <div class="bar"><i id="lbar"></i></div>
   <p id="ltxt" style="margin-top:8px">작품을 거는 중… 0 / 58</p>
-  <button class="enter" id="enter" disabled>체험관 입장하기</button>
+  <button class="enter" id="enter" disabled>갤러리 워크 입장하기</button>
   <div class="keys" id="keys">컴퓨터: 방향키·WASD로 걷기, 마우스를 끌어 둘러보기, 작품 클릭으로 다가가기<br>휴대폰: 왼쪽 아래 조이스틱으로 걷기, 화면을 밀어 둘러보기, 작품을 눌러 다가가기</div>
 </div></div>
 
@@ -84,7 +84,7 @@ dialog img{width:min(1400px,100%);height:auto;background:#fff;border-radius:6px}
   <a class="ctl" id="gb" href="https://docs.google.com/forms/d/1LGocgPk9SMl-lPbP3vVUP0-seYvAbrEA07JovsXMRCo/viewform" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none;color:#2B2622">방명록</a>
   <button class="ctl" data-bgm aria-pressed="false">♪ 음악 켜기</button>
 </div>
-<canvas id="map" width="220" height="600" aria-label="체험관 지도"></canvas>
+<canvas id="map" width="220" height="600" aria-label="갤러리 워크 지도"></canvas>
 <div class="pz" id="pz" aria-live="polite"></div>
 <div class="help" id="help">걸어 다니며 작품을 클릭해 보세요</div>
 <div id="joy" aria-hidden="true"><i id="knob"></i></div>
@@ -160,7 +160,7 @@ function bench(x,z){const b=new THREE.Mesh(new THREE.BoxGeometry(0.6,0.45,2.4),b
 [-5.6,5.6].forEach(x=>[-8,6].forEach(z=>bench(x,z)));
 
 /* ---------- 환영 보드 ---------- */
-const ALLTXT='0123456789·…부스학년도다사고등학교SDGs동아리학술제체험관개작품점FROM DASA TO THE WORLD'+JSON.stringify(DATA);
+const ALLTXT='0123456789·…부스학년도다사고등학교SDGs동아리학술제체험관갤러리워크개작품점FROM DASA TO THE WORLD'+JSON.stringify(DATA);
 const fontsReady=Promise.all(['44px "Black Han Sans"','30px Jua','24px "Noto Sans KR"'].map(f=>document.fonts.load(f,ALLTXT))).then(()=>document.fonts.ready).catch(()=>{});
 function wrap(g,text,x,y,maxW,lh,maxLines){const words=[...text];let line='',lines=[];for(const ch of words){if(g.measureText(line+ch).width>maxW&&line){lines.push(line);line=ch}else line+=ch}lines.push(line);
   lines=lines.slice(0,maxLines);if(lines.length===maxLines&&words.join('').length>lines.join('').length)lines[maxLines-1]=lines[maxLines-1].slice(0,-1)+'…';
@@ -225,7 +225,7 @@ async function build(){
   // 환영 보드 (입구에서 보이는 칸막이 끝)
   const wt=mk((g,w,h)=>{g.fillStyle='#FFF8EE';g.fillRect(0,0,w,h);g.textAlign='center';g.fillStyle='#22A884';g.font='46px Jua';g.fillText('2026학년도',w/2,110);
     g.fillStyle='#2B2622';g.font='108px "Black Han Sans"';g.fillText('다사고등학교',w/2,240);g.fillStyle='#22A884';g.fillText('SDGs 동아리 학술제',w/2,370);
-    g.fillStyle='#2B2622';g.font='42px Jua';g.fillText('3D 체험관 · 23개 동아리 · 작품 58점',w/2,460)},1200,520);
+    g.fillStyle='#2B2622';g.font='42px Jua';g.fillText('갤러리 워크 · 23개 동아리 · 작품 58점',w/2,460)},1200,520);
   const wb=new THREE.Mesh(new THREE.PlaneGeometry(6,2.6),new THREE.MeshBasicMaterial({map:wt}));wb.position.set(0,3.6,PART.z1+0.012);scene.add(wb);
   loader.load('img/brand/cover-art.jpg',t=>{t.colorSpace=THREE.SRGBColorSpace;const a=new THREE.Mesh(new THREE.PlaneGeometry(4.4,4.4*616/1100),new THREE.MeshBasicMaterial({map:t}));a.position.set(0,1.0,PART.z1+0.014);scene.add(a)});
   // 출구 쪽 벽(남쪽) 안내
