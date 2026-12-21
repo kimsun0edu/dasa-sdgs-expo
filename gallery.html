@@ -288,7 +288,7 @@ $('ibig').onclick=()=>{const sl=slots[cur];$('dt').textContent=sl.c.works[sl.i].
 $('dx').onclick=()=>$('dlg').close();
 $('jump').innerHTML+=CLUBS.map(c=>`<option value="${c.n}">${pad(c.n)}. ${c.name}</option>`).join('');
 $('jump').onchange=e=>{const n=+e.target.value;if(!n)return;stopAuto();focus(slots.findIndex(s=>s.c.n===n));e.target.value='';canvas.focus()};
-let tsec=5,paused=false,pzT=null;try{const v=+localStorage.getItem('dasa-tour-sec');if([3,5,10].includes(v))tsec=v}catch(e){}
+let tsec=3,paused=false,pzT=null;try{const v=+localStorage.getItem('dasa-tour-sec');if([3,5,10].includes(v))tsec=v}catch(e){}
 $('tspd').value=String(tsec);
 function touring(){return !!auto||paused}
 function prog(run){const b=$('tprog');b.style.transition='none';b.style.transform='scaleX(0)';if(!run)return;void b.offsetWidth;b.style.transition=`transform ${tsec}s linear`;b.style.transform='scaleX(1)'}
