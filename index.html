@@ -68,6 +68,19 @@ section{padding:72px 0}
 .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:26px}
 .head h2{font-size:clamp(32px,4.4vw,46px)}
 .head p{margin:6px 0 0;color:var(--soft)}
+.places{background:color-mix(in srgb,var(--orangebg) 45%,var(--bg))}
+.pgroup h3{font-family:Jua,sans-serif;font-weight:400;font-size:22px;margin:22px 0 10px;display:flex;align-items:baseline;gap:8px}
+.pgroup h3 small{font-family:"Noto Sans KR",sans-serif;font-size:14px;color:var(--soft)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.pcard{display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:18px;padding:12px 14px;font:inherit;color:inherit;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.pcard:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(80,50,10,.12)}
+.pcard .pno{font-family:"Black Han Sans",sans-serif;font-size:14px;color:var(--c)}
+.pcard .pnm{font-family:Jua,sans-serif;font-size:19px;line-height:1.2}
+.pcard .proom{display:flex;align-items:center;gap:6px;background:var(--orangebg);border-radius:12px;padding:7px 10px;margin-top:4px}
+.pcard .proom svg{flex:none;width:18px;height:18px;color:var(--orange)}
+.pcard .proom b{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:20px;line-height:1.1}
+.pcard .proom em{display:block;font-style:normal;font-size:12px;color:var(--soft)}
+@media(max-width:560px){.pgrid{grid-template-columns:1fr 1fr;gap:10px}.pcard .pnm{font-size:17px}.pcard .proom b{font-size:17px}}
 .kicker{font-family:Jua,sans-serif;color:var(--mint);font-size:19px;margin-bottom:6px}
 
 /* 필터 */
@@ -207,7 +220,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
   <div class="wrap">
     <a class="brand" href="#top"><img src="img/brand/emblem.png" alt="다사고등학교 엠블럼"><span>다사고 SDGs 학술제</span></a>
     <nav aria-label="바로가기">
-      <a href="gallery.html">갤러리 워크</a><a href="#hall">전시관</a><a href="#guestbook">방명록</a><a href="#pamphlet">팜플렛</a><a href="#schedule">시정표</a><a href="#stamp">스탬프</a>
+      <a href="gallery.html">갤러리 워크</a><a href="#hall">전시관</a><a href="#places">발표 장소</a><a href="#guestbook">방명록</a><a href="#pamphlet">팜플렛</a><a href="#schedule">시정표</a><a href="#stamp">스탬프</a>
     </nav>
   </div>
 </header>
@@ -250,6 +263,17 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
     </div>
     <div class="grid" id="grid"></div>
     <div class="empty" id="empty">찾는 부스가 없어요. 다른 낱말로 검색해 보세요.</div>
+  </div>
+</section>
+
+<section id="places" class="places">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="kicker">Presentation Rooms</div><h2>동아리별 발표 장소</h2>
+      <p>12월 23일(수) 6·7교시, 각 동아리는 아래 교실에서 발표해요. 한 타임은 발표 10분 + 이동 3분입니다. 카드를 누르면 그 동아리 작품을 미리 볼 수 있어요.</p></div>
+      <a class="btn sub" href="places.html">크게 보기 · 인쇄</a>
+    </div>
+    <div id="placeGroups"></div>
   </div>
 </section>
 
@@ -406,6 +430,17 @@ function render(){
       <button class="heart" data-heart="${c.n}" aria-pressed="${h}" aria-label="${esc(c.name)} 응원하기">${heartSvg}${h?'응원함':'응원'}</button></div></div></article>`}).join('');
   $('empty').style.display=list.length?'none':'block';
 }
+// 학술제 발표 장소 (2026학년도 동아리 현황 '활동장소' 기준)
+const PLACES={"1": "IT교실1", "2": "1-6", "3": "2-3", "4": "영어교과실", "5": "1-2", "6": "1-3", "7": "2-4", "8": "수학교과실", "9": "방송실", "10": "2-6", "11": "사회교과실", "12": "도서실", "13": "2-1", "14": "2-5", "15": "미술실", "16": "과학교과1", "17": "융합실1", "18": "융합실2", "19": "과학교과2", "20": "과학교과3", "21": "1-8", "22": "2-8", "23": "2-2", "24": "1-1"};
+function renderPlaces(){
+  const pin='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>';
+  const L=CLUBS.filter(c=>PLACES[c.n]).map(c=>{const p=PLACES[c.n],m=p.match(/^(\d)-(\d+)$/);
+    return {c,p,sub:m?`${m[1]}학년 ${m[2]}반 교실`:'',g:m?(m[1]==='1'?'1학년 교실':'2학년 교실'):'특별실',k:m?m[1]+String(m[2]).padStart(3,'0'):'9'+p}});
+  $('placeGroups').innerHTML=['1학년 교실','2학년 교실','특별실'].map(g=>{const s=L.filter(x=>x.g===g).sort((a,b)=>a.k<b.k?-1:1);
+    return `<div class="pgroup"><h3>${g} <small>${s.length}개 동아리</small></h3><div class="pgrid">${s.map(x=>`<button class="pcard" data-open="${x.c.n}" style="--c:${CATS[x.c.cat].c}" aria-label="부스 ${pad(x.c.n)} ${esc(x.c.name)}, 발표 장소 ${esc(x.p)}"><span class="pno">부스 ${pad(x.c.n)}</span><span class="pnm">${esc(x.c.name)}</span><span class="proom">${pin}<span><b>${esc(x.p)}</b>${x.sub?`<em>${x.sub}</em>`:''}</span></span></button>`).join('')}</div></div>`}).join('');
+}
+renderPlaces();
+$('placeGroups').addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)openClub(+o.dataset.open,0)});
 $('grid').addEventListener('click',e=>{
   const o=e.target.closest('[data-open]');if(o){openClub(+o.dataset.open,0);return}
   const h=e.target.closest('[data-heart]');if(h){toggleHeart(+h.dataset.heart);render()}

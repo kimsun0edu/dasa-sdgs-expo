@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>동아리별 발표 장소 | 다사고 SDGs 동아리 학술제</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF8EE;--card:#fff;--ink:#2B2622;--soft:#6E655B;--mint:#22A884;--mintbg:#DDF3EA;--orange:#F39800;--orangebg:#FFE9C7;--line:#EADFCF;--hill:#BEDE95}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif}
+.wrap{width:min(1160px,100% - 32px);margin:0 auto}
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:14px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-family:Jua,sans-serif;font-size:18px;white-space:nowrap}
+.brand img{width:36px;height:36px;object-fit:contain}
+nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;padding:8px 14px;border-radius:99px;text-decoration:none;color:inherit;font-family:Jua,sans-serif;font-size:16px}
+nav a:hover{background:var(--mintbg);color:var(--mint)}
+nav a[aria-current]{background:var(--mint);color:#fff}
+@media(max-width:720px){.brand span{display:none}nav a{padding:8px 10px;font-size:15px}}
+.hero{padding:40px 0 18px;text-align:center}
+.pill{display:inline-block;border:2px solid var(--mint);color:var(--mint);border-radius:99px;padding:2px 16px;font-family:Jua;font-size:17px}
+h1{font-family:"Black Han Sans";font-weight:400;font-size:clamp(34px,6vw,56px);line-height:1.15;margin:12px 0 6px}
+h1 b{color:var(--mint);font-weight:400}
+.date{font-family:Jua;font-size:clamp(17px,2.4vw,21px)}
+.date i{display:inline-block;width:1px;height:14px;background:#C9BBA8;margin:0 10px}
+.times{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:22px auto 0;max-width:760px}
+.time{background:var(--card);border-radius:18px;padding:14px 18px;box-shadow:0 4px 16px rgba(80,50,10,.07);text-align:left}
+.time strong{font-family:Jua;font-size:19px;color:var(--mint)}
+.time span{display:block;color:var(--soft);font-size:15px}
+.note{margin:10px auto 0;max-width:760px;font-size:14.5px;color:var(--soft)}
+.tools{position:sticky;top:64px;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);padding:12px 0;border-bottom:1px solid var(--line)}
+.tools .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.search{flex:1 1 260px;display:flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--line);border-radius:99px;padding:0 16px;height:46px}
+.search:focus-within{border-color:var(--mint)}
+.search input{border:0;outline:0;flex:1;font:inherit;font-size:16px;background:transparent}
+.seg{display:flex;background:var(--card);border:2px solid var(--line);border-radius:99px;padding:3px}
+.seg button{border:0;background:transparent;border-radius:99px;padding:0 16px;height:36px;font-family:Jua;font-size:16px;color:var(--soft);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--mint);color:#fff}
+.print{height:46px;border-radius:99px;border:2px solid var(--ink);background:var(--card);padding:0 18px;font-family:Jua;font-size:16px;cursor:pointer}
+.chips{display:flex;gap:6px;flex-wrap:wrap;width:100%}
+.chip{border:0;border-radius:99px;padding:5px 14px;font-family:Jua;font-size:15px;background:var(--card);color:var(--ink);cursor:pointer;box-shadow:inset 0 0 0 2px var(--line)}
+.chip[aria-pressed=true]{background:var(--c,var(--ink));color:#fff;box-shadow:none}
+main{padding:22px 0 60px}
+.group h2{font-family:Jua;font-weight:400;font-size:22px;margin:26px 0 10px;display:flex;align-items:center;gap:10px}
+.group h2 small{font-family:"Noto Sans KR";font-size:14px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{position:relative;background:var(--card);border-radius:20px;padding:16px 18px 16px;box-shadow:0 4px 18px rgba(80,50,10,.08);border-top:6px solid var(--c);display:flex;flex-direction:column;gap:6px;scroll-margin-top:150px}
+.card.hit{outline:4px solid var(--orange);outline-offset:3px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.no{font-family:"Black Han Sans";font-size:15px;color:var(--c);letter-spacing:.5px}
+.cat{font-family:Jua;font-size:13px;color:#fff;background:var(--c);border-radius:99px;padding:1px 10px}
+.name{font-family:Jua;font-size:23px;line-height:1.2}
+.name small{display:block;font-family:"Noto Sans KR";font-size:12px;color:var(--soft);letter-spacing:1px}
+.room{display:flex;align-items:center;gap:8px;background:var(--orangebg);border-radius:14px;padding:10px 12px;margin-top:4px}
+.room svg{flex:none;width:22px;height:22px;color:var(--orange)}
+.room b{font-family:"Black Han Sans";font-weight:400;font-size:24px;line-height:1.1}
+.room em{display:block;font-style:normal;font-size:13px;color:var(--soft);line-height:1.2}
+.tch{font-size:14px;color:var(--soft)}
+.go{margin-top:auto;align-self:flex-start;text-decoration:none;color:var(--mint);font-family:Jua;font-size:15px;padding:4px 0}
+.go:hover{text-decoration:underline}
+.empty{text-align:center;color:var(--soft);padding:40px 0}
+footer{padding:30px 0 50px;text-align:center;color:var(--soft);font-size:14px}
+footer a{color:inherit}
+@media(max-width:560px){.tools{position:static}.seg button{height:34px}.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.chip{flex:none}.times{grid-template-columns:1fr}.seg button{padding:0 12px}.print{display:none}.grid{grid-template-columns:1fr 1fr;gap:10px}.card{padding:12px 12px 12px;border-radius:16px}.name{font-size:19px}.room b{font-size:19px}.room{padding:8px 9px}.room svg{width:18px;height:18px}.tch{font-size:13px}}
+@media(max-width:360px){.grid{grid-template-columns:1fr}}
+/* 인쇄: A4 한 장 표 */
+.ptable{display:none}
+@media print{
+  @page{size:A4;margin:12mm}
+  header,.tools,.times,.note,main,footer{display:none!important}
+  body{background:#fff}
+  .hero{padding:0 0 4mm}.hero h1{font-size:26pt;margin:2mm 0}.pill{font-size:12pt}
+  .ptable{display:table;width:100%;border-collapse:collapse;font-size:11pt;line-height:1.3}
+  .ptable th,.ptable td{border:1px solid #bbb;padding:1.9mm 3mm;text-align:left}
+  .ptable th{background:#DDF3EA;font-family:Jua;font-weight:400}
+  .ptable td.r{font-weight:700}
+  .ptable tr{break-inside:avoid}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/brand/emblem.png" alt="다사고등학교 엠블럼"><span>다사고 SDGs 학술제</span></a>
+    <nav aria-label="바로가기">
+      <a href="./#hall">전시관</a><a href="gallery.html">갤러리 워크</a><a href="places.html" aria-current="page">발표 장소</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero wrap">
+  <span class="pill">2026학년도</span>
+  <h1>동아리별 <b>발표 장소</b></h1>
+  <div class="date">2026. 12. 23.(수) <i></i> 6·7교시 <i></i> 24개 동아리</div>
+  <div class="times">
+    <div class="time"><strong>6교시 14:30 ~ 15:20</strong><span>1타임 14:35 · 2타임 14:48 · 3타임 15:01</span></div>
+    <div class="time"><strong>7교시 15:30 ~ 16:20</strong><span>4타임 15:33 · 5타임 15:46 · 6타임 15:59</span></div>
+  </div>
+  <p class="note">한 타임은 발표 10분 + 이동 3분입니다. A·B팀이 교대로 발표하고 관람해요. 발표를 끝까지 듣고 스티커를 받아 가세요!</p>
+  <table class="ptable" id="ptable"><thead><tr><th>부스</th><th>동아리</th><th>분야</th><th>발표 장소</th></tr></thead><tbody></tbody></table>
+</section>
+
+<div class="tools">
+  <div class="wrap">
+    <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="동아리 이름이나 장소로 찾기 (예: 캐피탈, 2-3, 과학)" aria-label="동아리 또는 장소 검색"></label>
+    <button class="print" onclick="print()">인쇄하기</button>
+    <div class="chips" id="chips"></div>
+  </div>
+</div>
+
+<main class="wrap" id="list" aria-live="polite"></main>
+
+<footer class="wrap">발표 장소가 바뀌면 현장 안내를 따라 주세요 · <a href="./">온라인 전시관으로</a></footer>
+
+<script>
+const DATA=[{"n": 1, "name": "클릭", "en": "CLiCK", "cat": "eng", "cn": "공학·IT·융합", "cc": "#5B5FC7", "room": "IT교실1", "code": "IT교실1", "grp": "특별실", "key": ["9", "IT교실1"]}, {"n": 2, "name": "넥서스", "en": "NEXUS", "cat": "eng", "cn": "공학·IT·융합", "cc": "#5B5FC7", "room": "1학년 6반 교실", "code": "1-6", "grp": "1학년 교실", "key": ["1", "6"]}, {"n": 3, "name": "이슈캐쳐", "en": "ISSUE CATCHER", "cat": "hum", "cn": "인문·사회", "cc": "#E07A2F", "room": "2학년 3반 교실", "code": "2-3", "grp": "2학년 교실", "key": ["2", "3"]}, {"n": 4, "name": "잉글리시 허브", "en": "ENGLISH HUB", "cat": "hum", "cn": "인문·사회", "cc": "#E07A2F", "room": "영어교과실", "code": "영어교과실", "grp": "특별실", "key": ["9", "영어교과실"]}, {"n": 5, "name": "미디어랩", "en": "IEUM", "cat": "med", "cn": "미디어·예술", "cc": "#D9548A", "room": "1학년 2반 교실", "code": "1-2", "grp": "1학년 교실", "key": ["1", "2"]}, {"n": 6, "name": "티치", "en": "TEACH", "cat": "hum", "cn": "인문·사회", "cc": "#E07A2F", "room": "1학년 3반 교실", "code": "1-3", "grp": "1학년 교실", "key": ["1", "3"]}, {"n": 7, "name": "퓨즈", "en": "FUSE", "cat": "hum", "cn": "인문·사회", "cc": "#E07A2F", "room": "2학년 4반 교실", "code": "2-4", "grp": "2학년 교실", "key": ["2", "4"]}, {"n": 8, "name": "인테그랄", "en": "INTEGRAL", "cat": "sci", "cn": "수학·과학", "cc": "#2E8BC0", "room": "수학교과실", "code": "수학교과실", "grp": "특별실", "key": ["9", "수학교과실"]}, {"n": 9, "name": "온에어", "en": "ON AIR", "cat": "med", "cn": "미디어·예술", "cc": "#D9548A", "room": "방송실", "code": "방송실", "grp": "특별실", "key": ["9", "방송실"]}, {"n": 10, "name": "저스티스", "en": "JUSTICE", "cat": "hum", "cn": "인문·사회", "cc": "#E07A2F", "room": "2학년 6반 교실", "code": "2-6", "grp": "2학년 교실", "key": ["2", "6"]}, {"n": 11, "name": "캐피탈", "en": "CAPITAL", "cat": "hum", "cn": "인문·사회", "cc": "#E07A2F", "room": "사회교과실", "code": "사회교과실", "grp": "특별실", "key": ["9", "사회교과실"]}, {"n": 12, "name": "책담", "en": "BOOK TALK", "cat": "hum", "cn": "인문·사회", "cc": "#E07A2F", "room": "도서실", "code": "도서실", "grp": "특별실", "key": ["9", "도서실"]}, {"n": 13, "name": "국제포럼", "en": "MODEL UN", "cat": "hum", "cn": "인문·사회", "cc": "#E07A2F", "room": "2학년 1반 교실", "code": "2-1", "grp": "2학년 교실", "key": ["2", "1"]}, {"n": 14, "name": "매니지먼트", "en": "MANAGEMENT", "cat": "hum", "cn": "인문·사회", "cc": "#E07A2F", "room": "2학년 5반 교실", "code": "2-5", "grp": "2학년 교실", "key": ["2", "5"]}, {"n": 15, "name": "아트랩", "en": "ART LAB", "cat": "med", "cn": "미디어·예술", "cc": "#D9548A", "room": "미술실", "code": "미술실", "grp": "특별실", "key": ["9", "미술실"]}, {"n": 16, "name": "케미케미", "en": "CHEMI CHEMI", "cat": "sci", "cn": "수학·과학", "cc": "#2E8BC0", "room": "과학교과1", "code": "과학교과1", "grp": "특별실", "key": ["9", "과학교과1"]}, {"n": 17, "name": "인터랩", "en": "INTERLAB", "cat": "sci", "cn": "수학·과학", "cc": "#2E8BC0", "room": "융합실1", "code": "융합실1", "grp": "특별실", "key": ["9", "융합실1"]}, {"n": 18, "name": "메디온", "en": "MEDION", "cat": "bio", "cn": "의생명", "cc": "#22A884", "room": "융합실2", "code": "융합실2", "grp": "특별실", "key": ["9", "융합실2"]}, {"n": 19, "name": "패러데이", "en": "FARADAY", "cat": "sci", "cn": "수학·과학", "cc": "#2E8BC0", "room": "과학교과2", "code": "과학교과2", "grp": "특별실", "key": ["9", "과학교과2"]}, {"n": 20, "name": "ATP", "en": "ATP", "cat": "bio", "cn": "의생명", "cc": "#22A884", "room": "과학교과3", "code": "과학교과3", "grp": "특별실", "key": ["9", "과학교과3"]}, {"n": 21, "name": "오페론", "en": "OPERON", "cat": "bio", "cn": "의생명", "cc": "#22A884", "room": "1학년 8반 교실", "code": "1-8", "grp": "1학년 교실", "key": ["1", "8"]}, {"n": 22, "name": "ER브레이브", "en": "ER BRAVE", "cat": "bio", "cn": "의생명", "cc": "#22A884", "room": "2학년 8반 교실", "code": "2-8", "grp": "2학년 교실", "key": ["2", "8"]}, {"n": 23, "name": "심포니", "en": "SYMPHONY", "cat": "hum", "cn": "인문·사회", "cc": "#E07A2F", "room": "2학년 2반 교실", "code": "2-2", "grp": "2학년 교실", "key": ["2", "2"]}, {"n": 24, "name": "엔트로피", "en": "ENTROPY", "cat": "eng", "cn": "공학·IT·융합", "cc": "#5B5FC7", "room": "1학년 1반 교실", "code": "1-1", "grp": "1학년 교실", "key": ["1", "1"]}];
+const CATS={"hum": {"n": "인문·사회", "c": "#E07A2F"}, "med": {"n": "미디어·예술", "c": "#D9548A"}, "sci": {"n": "수학·과학", "c": "#2E8BC0"}, "bio": {"n": "의생명", "c": "#22A884"}, "eng": {"n": "공학·IT·융합", "c": "#5B5FC7"}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const pad=n=>String(n).padStart(2,'0');
+const PIN='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>';
+let view='room',cat='all';
+function card(d){return `<article class="card" id="b${pad(d.n)}" style="--c:${d.cc}">
+  <div class="top"><span class="no">부스 ${pad(d.n)}</span><span class="cat">${esc(d.cn)}</span></div>
+  <div class="name">${esc(d.name)}<small>${esc(d.en)}</small></div>
+  <div class="room">${PIN}<div><b>${esc(d.code)}</b>${d.code!==d.room?`<em>${esc(d.room)}</em>`:''}</div></div>
+  <a class="go" href="./#club-${pad(d.n)}">작품 미리 보기 →</a></article>`}
+function render(){
+  const q=$('#q').value.trim().toLowerCase().replace(/\s+/g,'');
+  let L=DATA.filter(d=>(cat==='all'||d.cat===cat)&&(!q||[d.name,d.en,d.room,d.code,d.cn,'부스'+d.n,pad(d.n)].join(' ').toLowerCase().replace(/\s+/g,'').includes(q)));
+  if(!L.length){$('#list').innerHTML='<p class="empty">찾는 동아리가 없어요. 다른 말로 찾아보세요.</p>';return}
+  if(view==='num'){$('#list').innerHTML=`<div class="grid">${L.sort((a,b)=>a.n-b.n).map(card).join('')}</div>`;return}
+  const G=['1학년 교실','2학년 교실','특별실'],sk=d=>d.key[0].padStart(2,'0')+(isNaN(d.key[1])?d.key[1]:d.key[1].padStart(3,'0'));
+  $('#list').innerHTML=G.map(g=>{const s=L.filter(d=>d.grp===g).sort((a,b)=>sk(a)<sk(b)?-1:1);return s.length?`<section class="group"><h2>${g} <small>${s.length}개 동아리</small></h2><div class="grid">${s.map(card).join('')}</div></section>`:''}).join('');
+}
+$('#chips').innerHTML=`<button class="chip" data-c="all" aria-pressed="true">전체</button>`+Object.entries(CATS).map(([k,v])=>`<button class="chip" data-c="${k}" style="--c:${v.c}" aria-pressed="false">${esc(v.n)}</button>`).join('');
+$('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));render()};
+$('#q').oninput=render;
+$('#ptable tbody').innerHTML=DATA.slice().sort((a,b)=>a.n-b.n).map(d=>`<tr><td>${pad(d.n)}</td><td>${esc(d.name)}</td><td>${esc(d.cn)}</td><td class="r">${esc(d.code)}${d.code!==d.room?` (${esc(d.room)})`:''}</td></tr>`).join('');
+render();
+// #b11 처럼 부스 번호로 바로 찾아가기
+function hit(){const m=location.hash.match(/^#b(\d{1,2})$/);if(!m)return;const el=document.getElementById('b'+pad(+m[1]));if(el){el.classList.add('hit');el.scrollIntoView({block:'center'})}}
+addEventListener('hashchange',()=>{document.querySelectorAll('.hit').forEach(x=>x.classList.remove('hit'));hit()});setTimeout(hit,50);
+</script>
+</body>
+</html>
