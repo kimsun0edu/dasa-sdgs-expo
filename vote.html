@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>우수 동아리 투표 | 다사고 SDGs 동아리 학술제</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF8EE;--card:#fff;--ink:#2B2622;--soft:#6E655B;--mint:#22A884;--mintbg:#DDF3EA;--orange:#F39800;--line:#EADFCF;--deep:#164C40}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif}
+.wrap{width:min(1100px,100% - 32px);margin:0 auto}
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:14px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-family:Jua,sans-serif;font-size:18px;white-space:nowrap}
+.brand img{width:36px;height:36px;object-fit:contain}
+nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;padding:8px 14px;border-radius:99px;text-decoration:none;color:inherit;font-family:Jua,sans-serif;font-size:16px}
+nav a:hover{background:var(--mintbg);color:var(--mint)}
+nav a[aria-current]{background:var(--mint);color:#fff}
+@media(max-width:720px){.brand span{display:none}nav a{padding:8px 10px;font-size:15px}}
+main{padding:34px 0 60px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:36px;align-items:start}
+.poster{background:#fff;border-radius:22px;padding:10px;box-shadow:0 10px 30px rgba(80,50,10,.12)}
+.poster img{display:block;width:100%;height:auto;border-radius:14px}
+.side{position:sticky;top:90px;display:flex;flex-direction:column;gap:16px}
+.pill{align-self:flex-start;border:2px solid var(--mint);color:var(--mint);border-radius:99px;padding:2px 16px;font-family:Jua;font-size:17px}
+h1{font-family:"Black Han Sans";font-weight:400;font-size:clamp(34px,5vw,50px);line-height:1.15;margin:0}
+h1 b{color:var(--mint);font-weight:400}
+.date{font-family:Jua;font-size:19px;margin:0}
+.go{display:flex;align-items:center;justify-content:center;gap:10px;min-height:66px;padding:0 26px;border-radius:99px;background:var(--mint);color:#fff;text-decoration:none;font-family:Jua;font-size:24px;box-shadow:0 7px 0 #168566;transition:transform .15s}
+.go:hover{transform:translateY(-2px)}
+.go:active{transform:translateY(3px);box-shadow:0 3px 0 #168566}
+.score{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.score div{background:#fff;border-radius:16px;padding:10px 14px;text-align:center;box-shadow:0 4px 14px rgba(80,50,10,.07);font-family:Jua;font-size:17px}
+.score b{display:block;font-family:"Black Han Sans";font-weight:400;font-size:30px;line-height:1.1}
+.score .a b{color:#D9485F}.score .b b{color:#1F7FC0}
+.steps{background:var(--deep);color:#fff;border-radius:20px;padding:18px 20px}
+.steps ol{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.steps ol li{display:grid;grid-template-columns:30px 1fr;gap:6px}
+.steps ol li i{font-style:normal;font-family:"Black Han Sans";color:#F6C445;font-size:20px;line-height:1.3}
+.steps strong{font-family:Jua;font-weight:400;font-size:18px}
+.steps span{display:block;font-size:14.5px;opacity:.88}
+.steps h2{font-family:Jua;font-weight:400;color:#F6C445;font-size:18px;margin:16px 0 6px;padding-top:12px;border-top:1px solid rgba(255,255,255,.2)}
+.steps ul{margin:0;padding-left:18px;font-size:14.5px}
+.small{font-size:14px;color:var(--soft);margin:0}
+.small a{color:var(--mint)}
+@media(max-width:860px){.layout{grid-template-columns:1fr}.side{position:static;order:-1}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="./"><img src="img/brand/badge.png" alt=""><span>다사고 SDGs 학술제</span></a>
+  <nav aria-label="주요 메뉴"><a href="./">메인 화면</a><a href="gallery.html">갤러리 워크</a><a href="places.html">발표 장소</a><a href="vote.html" aria-current="page">우수 동아리 투표</a></nav>
+</div></header>
+<main><div class="wrap layout">
+  <section class="side" aria-labelledby="t">
+    <span class="pill">2026학년도 다사고 SDGs 동아리 학술제</span>
+    <h1 id="t">우수 동아리,<br><b>우리 손으로 뽑자!</b></h1>
+    <p class="date">12월 23일(수) 6·7교시 · 학생 1인 2표</p>
+    <a class="go" href="https://script.google.com/macros/s/AKfycbyVVpKUSNDQHxxp8ZEKMHhXtUir-LyBV_ePq5kHNO7hkM7wmhaV_ECwib9gNUfFNB2z/exec" target="_blank" rel="noopener">투표하러 가기 →</a>
+    <div class="score"><div class="a">1순위<b>2점</b></div><div class="b">2순위<b>1점</b></div></div>
+    <div class="steps">
+      <ol>
+        <li><i>1</i><div><strong>투표 화면 열기</strong><span>위 버튼을 누르거나 포스터의 QR을 휴대전화 카메라로 찍어요.</span></div></li>
+        <li><i>2</i><div><strong>내 정보 입력</strong><span>이름, 학년, 반, 번호와 소속 동아리를 입력해요.</span></div></li>
+        <li><i>3</i><div><strong>두 동아리 선택</strong><span>1순위와 2순위를 고르고 확인한 뒤 제출해요.</span></div></li>
+      </ol>
+      <h2>꼭 확인하세요</h2>
+      <ul>
+        <li>본인이 소속된 동아리에는 투표할 수 없습니다.</li>
+        <li>학년, 반, 번호, 이름이 학생 명단과 모두 일치해야 합니다.</li>
+        <li>투표는 한 번만 할 수 있고, 제출한 뒤에는 수정할 수 없습니다.</li>
+      </ul>
+    </div>
+    <p class="small">포스터 인쇄용 파일: <a href="img/brand/vote-poster.pdf" target="_blank" rel="noopener">A3 PDF 내려받기</a></p>
+  </section>
+  <figure class="poster" style="margin:0">
+    <img src="img/brand/vote-poster.jpg" width="1400" height="1981" alt="우수 동아리 투표 포스터: 12월 23일(수) 6·7교시, 학생 1인 2표, 1순위 2점·2순위 1점, 투표 QR 코드와 참여 방법 안내">
+  </figure>
+</div></main>
+</body>
+</html>
